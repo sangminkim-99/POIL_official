@@ -1,0 +1,12 @@
+demo:
+  data_dir: data/end2end/goal_transfer/plate_rack/demo
+  object_phrase: "red plate"
+
+grasp:
+  collision_max_pen_gate: 0.02
+  task_rot_tol_deg: 20
+
+goal_matching:
+  enabled: true
+  oareg_cache_dir: data/end2end/goal_transfer/plate_rack/oareg
+  oareg_ref_view: 1

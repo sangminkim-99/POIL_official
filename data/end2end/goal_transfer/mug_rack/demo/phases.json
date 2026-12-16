@@ -1,0 +1,15 @@
+{
+  "n_frames": 76,
+  "grasp_frame": 39,
+  "note": "arm grasps the object and places it at the goal; phase 0 = pre-carry (hover->descend->close), 1 = carry (after grasp).",
+  "segments": {
+    "whole_for_robot_centric": [
+      0,
+      76
+    ],
+    "carry_for_bcsdm": [
+      39,
+      76
+    ]
+  }
+}

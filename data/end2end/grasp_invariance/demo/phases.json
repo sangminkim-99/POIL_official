@@ -1,0 +1,15 @@
+{
+  "n_frames": 108,
+  "grasp_frame": 48,
+  "note": "arm grasps the mug and hangs it; phase 0 = pre-carry (hover->descend->close), 1 = carry (after grasp).",
+  "segments": {
+    "whole_for_robot_centric": [
+      0,
+      108
+    ],
+    "carry_for_bcsdm": [
+      48,
+      108
+    ]
+  }
+}

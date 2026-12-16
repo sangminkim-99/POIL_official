@@ -1,0 +1,21 @@
+<mujoco model="box_short">
+  <!-- Goal variant A: open-top container with SHORT walls (the DEMO goal). Wall
+       half-height 0.02 -> lip at local z=0.04 (world z≈0.19 on the 0.15 m table),
+       so the demo drops the cube in from just above the rim. Same base + xy
+       (0.6, -0.16) as the tall box — ONLY the wall height changes. The goal-
+       transfer warp raises the release trajectory onto the tall box at deploy. -->
+  <worldbody>
+    <body name="box" pos="0.5 -0.1 0.15" euler="0 0 0">
+      <geom name="box_floor" type="box" size="0.07 0.07 0.005" pos="0 0 0.005"
+            rgba="0.55 0.4 0.25 1"/>
+      <geom name="box_wall_px" type="box" size="0.006 0.076 0.03" pos="0.07 0 0.035"
+            rgba="0.55 0.4 0.25 1"/>
+      <geom name="box_wall_nx" type="box" size="0.006 0.076 0.03" pos="-0.07 0 0.035"
+            rgba="0.55 0.4 0.25 1"/>
+      <geom name="box_wall_py" type="box" size="0.076 0.006 0.03" pos="0 0.07 0.035"
+            rgba="0.55 0.4 0.25 1"/>
+      <geom name="box_wall_ny" type="box" size="0.076 0.006 0.03" pos="0 -0.07 0.035"
+            rgba="0.55 0.4 0.25 1"/>
+    </body>
+  </worldbody>
+</mujoco>

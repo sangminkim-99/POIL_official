@@ -1,0 +1,24 @@
+<mujoco model="mug_rack_L">
+  <!-- Goal variant B: L-SHAPE-ROD mug rack (the deploy goal). IDENTICAL base +
+       pole + placement to mug_rack_straight.xml (same body pose on the 0.15 m
+       table at 0.6 -0.16 0.15) so the ONLY thing that changes between the demo
+       and deploy scenes is the rod: the straight rod is replaced by a horizontal
+       segment (along +y, toward the incoming mug) that turns UP at the tip
+       (L-hook). The goal-transfer warp maps the straight-rod demo onto this
+       hooked rod. Rod inherits the scene's condim=6 contact. -->
+  <worldbody>
+    <body name="mug_rack" pos="0.5 -0.1 0.15" euler="0 0 0">
+      <geom name="rack_base" type="cylinder" size="0.09 0.014" pos="0 0 0.014"
+            rgba="0.4 0.25 0.15 1"/>
+      <geom name="rack_pole" type="cylinder" size="0.014 0.075" pos="0 0 0.09"
+            rgba="0.4 0.25 0.15 1"/>
+      <!-- Horizontal segment along +y (same axis/height/radius as the straight
+           rod, just shorter to leave room for the lateral tip). -->
+      <geom name="rack_rod_h" type="capsule" size="0.005 0.045" pos="0 0.045 0.15"
+            euler="-1.5708 0 0" rgba="0.4 0.25 0.15 1"/>
+      <!-- Upward-turning tip at the +y end (the "L"): vertical capsule along z. -->
+      <geom name="rack_rod_tip" type="capsule" size="0.005 0.03" pos="0 0.09 0.18"
+            euler="0 0 0" rgba="0.4 0.25 0.15 1"/>
+    </body>
+  </worldbody>
+</mujoco>

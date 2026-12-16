@@ -1,0 +1,61 @@
+# panda collision spheres, tuned in tune_collision_spheres.py
+# frame: index into kin.fk(q) (0 = base) or 'ee' (hand frame);
+# xyz:   centre in THAT frame's local coordinates (m);
+# r:     radius (m).  This list REPLACES the generated model.
+grasp:
+  collision_geom:
+    spheres:
+    - frame: 4
+      xyz: [0.0, 0.0, 0.05649]
+      r: 0.06
+    - frame: 4
+      xyz: [-0.08918, 0.06219, -0.01253]
+      r: 0.041
+    - frame: 4
+      xyz: [-0.08807, 0.16063, -0.00873]
+      r: 0.06
+    - frame: 4
+      xyz: [-0.08357, 0.3773, -0.07607]
+      r: 0.05
+    - frame: 4
+      xyz: [-0.08233, 0.38153, 0.00616]
+      r: 0.05
+    - frame: 6
+      xyz: [0.0, 0.0, 0.0]
+      r: 0.05
+    - frame: 6
+      xyz: [0.08955, 0.04224, -7.0e-05]
+      r: 0.04
+    - frame: 6
+      xyz: [0.08949, -0.04103, -0.00309]
+      r: 0.04
+    - frame: 7
+      xyz: [0.00409, 0.00262, 0.1567]
+      r: 0.02
+    - frame: 7
+      xyz: [0.05561, 0.05281, 0.15308]
+      r: 0.02
+    - frame: 7
+      xyz: [0.03252, 0.03513, 0.21237]
+      r: 0.01
+    - frame: 7
+      xyz: [0.02659, 0.02919, 0.24301]
+      r: 0.01
+    - frame: 7
+      xyz: [-0.03365, -0.03231, 0.21244]
+      r: 0.01
+    - frame: 7
+      xyz: [-0.02138, -0.02003, 0.24051]
+      r: 0.01
+    - frame: 7
+      xyz: [-0.05823, -0.0539, 0.16106]
+      r: 0.02
+    - frame: 7
+      xyz: [-0.06108, -0.0539, 0.12045]
+      r: 0.02
+    - frame: 7
+      xyz: [0.05489, 0.04236, 0.11232]
+      r: 0.02
+    - frame: 7
+      xyz: [0.04543, 0.04236, 0.08954]
+      r: 0.02

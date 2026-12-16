@@ -1,0 +1,31 @@
+inference_interval: 2.0
+
+demo:
+  data_dir: data/end2end/grasp_invariance/demo
+  object_phrase: "colorful mug"
+  part_phrase: "mug handle"
+
+target:
+  grasp_part_phrase: "mug"
+
+semantic_transfer:
+  matching_method: sim3
+  outlier_removal: false
+  cluster_filter: false
+
+grasp:
+  cloud_mode: scene
+  scene_bounds: [0.20, 0.80, -0.45, 0.45, 0.14, 0.42]
+  collision_min_clearance: 0.005
+  collision_geom: assets/panda_spheres.yaml
+  collision_workspace_bounds: [0.15, 0.55, -0.45, 0.45, 0.14, 0.34]
+  depth_offset: -0.02
+  pregrasp_offset: 0.08
+  task_min_reach_fraction: 0.9
+  task_rot_tol_deg: 6.0
+
+bcsdm:
+  velocity_scale: 1.0
+  omega_max: 1.0
+  convergence_threshold: 0.01
+  velocity_ema_alpha: 0.9

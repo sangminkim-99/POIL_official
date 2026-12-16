@@ -1,0 +1,23 @@
+<mujoco model="wall_rod">
+    <asset>
+        <texture name="tex_wall" type="2d" builtin="flat" rgb1="0.75 0.75 0.75" rgb2="0.7 0.7 0.7" width="512" height="512"/>
+        <material name="mat_wall" texture="tex_wall" specular="0.1" shininess="0.1"/>
+        <material name="mat_rod" rgba="0.3 0.3 0.35 1" specular="0.6" shininess="0.8"/>
+    </asset>
+
+    <worldbody>
+        <body name="wall_rod" pos="0.0 0.5 0.0">
+            <!-- Wall: thin box, 0.6m wide (x), 0.5m tall (z) -->
+            <geom name="wall_panel" type="box" size="0.3 0.01 0.25"
+                  pos="0 0 0.25" material="mat_wall" mass="100"/>
+
+            <!-- Horizontal rod: capsule along -Y axis, protruding from wall -->
+            <!-- radius=0.005 (10mm dia), halflen=0.10 (20cm total) -->
+            <!-- Rod center at y=-0.10, so tip at y=-0.20, base at y=0.0 (wall surface) -->
+            <!-- z=0.20 matches ROD_HEIGHT in benchmark/generate_demo.py -->
+            <geom name="rod" type="capsule" size="0.005 0.10"
+                  pos="0 -0.10 0.20" euler="90 0 0"
+                  material="mat_rod"/>
+        </body>
+    </worldbody>
+</mujoco>

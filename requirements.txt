@@ -1,0 +1,20 @@
+# Core simulation, control (Point-set BCSDM), and benchmark
+mujoco>=3.1.0
+numpy>=1.24.0,<2.0
+scipy>=1.11.0
+pyyaml>=6.0
+opencv-python>=4.8.0
+pillow>=10.0.0
+matplotlib>=3.7.0
+pyzmq>=25.0.0
+torch>=2.1.0
+einops>=0.7.0
+
+# End-to-end perception & multi-view tracking (Sec. IV-C)
+# Install SAM2, transformers/Qwen2.5-VL (Rex-Omni), and open3d for full end-to-end demos:
+#   pip install open3d transformers accelerate timm kornia hydra-core
+#   pip install git+https://github.com/facebookresearch/sam2.git
+#
+# Open-source grasp backend (GraspNet-baseline):
+#   See README.md for installing https://github.com/graspnet/graspnet-baseline
+#   (or run with `--grasp-mode geometric` for zero-compile antipodal sampling).

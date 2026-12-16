@@ -1,0 +1,58 @@
+<mujoco model="goal_transfer_plate_rack_vertical">
+    <include file="panda.xml"/>
+    <include file="plate.xml"/>
+    <include file="plate_fixture.xml"/>
+    <include file="plate_rack_vertical.xml"/>
+
+    <compiler angle="radian"/>
+    <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10"/>
+    <statistic center="0.45 0 0.3" extent="0.9"/>
+
+    <!-- Global contact tuning (mirrors grasp_invariance/scene.xml). The plate has
+         its own condim-4 `plate_contact` class; the fixture, rack and table
+         inherit this condim-6 default. The panda's own contacts live on its
+         `collision` class in panda.xml. -->
+    <default>
+        <geom condim="6" friction="1.0 0.01 0.0001"
+              solimp="0.95 0.99 0.001 0.5 2" solref="0.005 1"/>
+    </default>
+
+    <visual>
+        <rgba haze="0.15 0.25 0.35 1"/>
+        <global azimuth="120" elevation="-20" offwidth="1280" offheight="720"/>
+    </visual>
+
+    <asset>
+        <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+        <texture type="2d" name="ground_tex" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" width="512" height="512"/>
+        <material name="ground_mat" texture="ground_tex" texrepeat="5 5" specular="0.1" shininess="0.1"/>
+    </asset>
+
+    <worldbody>
+        <light pos="0.45 0 2" dir="0 0 -1" directional="true" diffuse="0.8 0.8 0.8" specular="0.3 0.3 0.3"/>
+        <light pos="1 1 2" dir="-1 -1 -1" diffuse="0.5 0.5 0.5" specular="0.3 0.3 0.3"/>
+
+        <geom name="floor" type="plane" size="0 0 0.05" material="ground_mat" pos="0 0 0"/>
+
+        <!-- 0.15 m work table (same as the mug scenes). Lifts the fixture (0.45,
+             0.18) + rack (0.6, -0.16) into the dexterous zone. Top surface z=0.15. -->
+        <geom name="table" type="box" size="0.3 0.4 0.075" pos="0.5 0 0.075"
+              rgba="0.55 0.45 0.35 1"/>
+
+        <camera name="cam_left"  pos="0.55 -0.5 0.6" euler="0.9 0 0"/>
+        <camera name="cam_right" pos="0.55 0.5 0.6"  euler="-0.9 0 -3.1416"/>
+        <camera name="cam_front" pos="1.15 0 0.55" xyaxes="0 1 0  -0.524 0 0.852"/>
+    </worldbody>
+
+    <!-- qpos order = include order: panda(9) + plate freejoint(7) = 16.
+         Fixture + rack are static (no qpos). Plate start = LAST 7 (x y z qw qx qy
+         qz): seated on edge in the fixture on the table, disk normal = +x
+         (cylinder local-z rotated +90 deg about y -> quat 0.7071 0 0.7071 0).
+         z = 0.15 (table) + 0.01 (fixture base) + 0.06 (plate radius) = 0.22. -->
+    <keyframe>
+        <key name="home"
+             qpos="0 -0.785 0 -2.356 0 1.57 0.785 0.04 0.04
+                   0.45 0.18 0.22 0.5 -0.5 0.5 0.5"
+             ctrl="0 -0.785 0 -2.356 0 1.57 0.785 255"/>
+    </keyframe>
+</mujoco>

@@ -1,0 +1,7 @@
+<mujoco>
+    <worldbody>
+        <camera name="cam_1" pos="0.0 -0.6 0.35" xyaxes="1 0 0 0 0.4472 0.8944"/>
+        <camera name="cam_2" pos="0.5 -0.4 0.45" xyaxes="0.6247 0.7809 0 -0.4685 0.3748 0.8000"/>
+        <camera name="cam_3" pos="-0.5 -0.4 0.45" xyaxes="0.6247 -0.7809 0 0.4685 0.3748 0.8000"/>
+    </worldbody>
+</mujoco>

@@ -1,0 +1,32 @@
+<mujoco model="mug">
+  <asset>
+    <material name="mat_ceramic" rgba="0.9 0.9 0.95 1" specular="0.7" shininess="0.8"/>
+  </asset>
+  <option cone="elliptic" impratio="10"/>
+  <worldbody>
+    <body name="mug" pos="0.0 0.0 0.045">
+      <joint name="mug_jnt" type="free"/>
+
+      <geom name="mug_floor" type="cylinder" size="0.04 0.003" pos="0 0 -0.042" material="mat_ceramic" mass="0.05"/>
+
+      <geom name="wall1" type="box" size="0.0105 0.004 0.042" pos="0.0385 0 0.003" euler="0 0 90" friction="2.0 0.1 0.01" solimp="0.99 0.99 0.001" solref="0.005 1" material="mat_ceramic" mass="0.01" condim="6"/>
+      <geom name="wall2" type="box" size="0.0105 0.004 0.042" pos="0.0333 0.0193 0.003" euler="0 0 120" friction="2.0 0.1 0.01" solimp="0.99 0.99 0.001" solref="0.005 1" material="mat_ceramic" mass="0.01" condim="6"/>
+      <geom name="wall3" type="box" size="0.0105 0.004 0.042" pos="0.0193 0.0333 0.003" euler="0 0 150" friction="2.0 0.1 0.01" solimp="0.99 0.99 0.001" solref="0.005 1" material="mat_ceramic" mass="0.01" condim="6"/>
+      <geom name="wall4" type="box" size="0.0105 0.004 0.042" pos="0 0.0385 0.003" euler="0 0 180" friction="2.0 0.1 0.01" solimp="0.99 0.99 0.001" solref="0.005 1" material="mat_ceramic" mass="0.01" condim="6"/>
+      <geom name="wall5" type="box" size="0.0105 0.004 0.042" pos="-0.0193 0.0333 0.003" euler="0 0 210" friction="2.0 0.1 0.01" solimp="0.99 0.99 0.001" solref="0.005 1" material="mat_ceramic" mass="0.01" condim="6"/>
+      <geom name="wall6" type="box" size="0.0105 0.004 0.042" pos="-0.0333 0.0193 0.003" euler="0 0 240" friction="2.0 0.1 0.01" solimp="0.99 0.99 0.001" solref="0.005 1" material="mat_ceramic" mass="0.01" condim="6"/>
+      <geom name="wall7" type="box" size="0.0105 0.004 0.042" pos="-0.0385 0 0.003" euler="0 0 270" friction="2.0 0.1 0.01" solimp="0.99 0.99 0.001" solref="0.005 1" material="mat_ceramic" mass="0.01" condim="6"/>
+      <geom name="wall8" type="box" size="0.0105 0.004 0.042" pos="-0.0333 -0.0193 0.003" euler="0 0 300" friction="2.0 0.1 0.01" solimp="0.99 0.99 0.001" solref="0.005 1" material="mat_ceramic" mass="0.01" condim="6"/>
+      <geom name="wall9" type="box" size="0.0105 0.004 0.042" pos="-0.0193 -0.0333 0.003" euler="0 0 330" friction="2.0 0.1 0.01" solimp="0.99 0.99 0.001" solref="0.005 1" material="mat_ceramic" mass="0.01" condim="6"/>
+      <geom name="wall10" type="box" size="0.0105 0.004 0.042" pos="0 -0.0385 0.003" euler="0 0 0" friction="2.0 0.1 0.01" solimp="0.99 0.99 0.001" solref="0.005 1" material="mat_ceramic" mass="0.01" condim="6"/>
+      <geom name="wall11" type="box" size="0.0105 0.004 0.042" pos="0.0193 -0.0333 0.003" euler="0 0 30" friction="2.0 0.1 0.01" solimp="0.99 0.99 0.001" solref="0.005 1" material="mat_ceramic" mass="0.01" condim="6"/>
+      <geom name="wall12" type="box" size="0.0105 0.004 0.042" pos="0.0333 -0.0193 0.003" euler="0 0 60" friction="2.0 0.1 0.01" solimp="0.99 0.99 0.001" solref="0.005 1" material="mat_ceramic" mass="0.01" condim="6"/>
+
+      <!-- Smaller handle (scaled to ~60% of the original demo mug). The U opening is
+           tighter but still clears the rod (Ø=0.01) by ~9 mm in Z. -->
+      <geom name="handle_top"    type="capsule" size="0.0036 0.012" pos="0.054 0 0.015"  quat="0.707 0 0.707 0" friction="2.0 0.1 0.01" solimp="0.99 0.99 0.001" solref="0.005 1" material="mat_ceramic" mass="0.006" condim="6"/>
+      <geom name="handle_bottom" type="capsule" size="0.0036 0.012" pos="0.054 0 -0.015" quat="0.707 0 0.707 0" friction="2.0 0.1 0.01" solimp="0.99 0.99 0.001" solref="0.005 1" material="mat_ceramic" mass="0.006" condim="6"/>
+      <geom name="handle_grip"   type="capsule" size="0.0036 0.018" pos="0.066 0 0"                            friction="2.0 0.1 0.01" solimp="0.99 0.99 0.001" solref="0.005 1" material="mat_ceramic" mass="0.006" condim="6"/>
+    </body>
+  </worldbody>
+</mujoco>

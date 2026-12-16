@@ -1,0 +1,10 @@
+<mujoco>
+    <worldbody>
+        <!-- cam_1: front view (looking from -y toward +y, i.e. from mug start toward wall) -->
+        <camera name="cam_1" pos="0.0 -0.5 0.4" xyaxes="1 0 0 0 0.4472 0.8944"/>
+        <!-- cam_2: right-angled view -->
+        <camera name="cam_2" pos="0.6 0.2 0.5" xyaxes="-0.3162 0.9487 0 -0.5963 -0.1988 0.7775"/>
+        <!-- cam_3: left-angled view -->
+        <camera name="cam_3" pos="-0.6 0.2 0.5" xyaxes="0.3162 0.9487 0 -0.5963 0.1988 0.7775"/>
+    </worldbody>
+</mujoco>

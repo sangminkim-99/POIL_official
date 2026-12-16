@@ -1,0 +1,10 @@
+<mujoco model="plate">
+  <asset>
+    <material name="mat_plate" rgba="0.85 0.20 0.20 1" specular="0.4" shininess="0.4"/>
+  </asset>
+  <worldbody>
+    <body name="plate" pos="0.20 0.0 0.005">
+      <geom name="plate" type="cylinder" size="0.06 0.005" material="mat_plate"/>
+    </body>
+  </worldbody>
+</mujoco>

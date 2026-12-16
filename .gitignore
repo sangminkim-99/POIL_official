@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Generated experiment outputs & auto-generated sim configs
+results/
+end2end/configs/sim_config.yaml
+end2end/configs/robot_base_to_world.npy
+*.log
+*.mp4
+
+# Large checkpoints (>100 MB GitHub limit — host on HuggingFace / GitHub Releases)
+checkpoints/**/*.pt
+checkpoints/**/*.pth
+checkpoints/**/*.tar
+!checkpoints/**/_norm_stats.npz
+!checkpoints/**/point_policy_final_norm_stats.npz
+
+# Large regeneratable demo datasets (keep 1-demo npzs, clicked points .npy, OAReg & cached grasps tracked!)
+data/benchmark/*/demo_trajectories_50demo.npz
+data/end2end/*/demo/frames/
+data/end2end/goal_transfer/*/demo/frames/
+
+# External repos cloned by users
+third_party/graspnet-baseline/

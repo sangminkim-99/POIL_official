@@ -1,0 +1,62 @@
+<mujoco model="shelf">
+    <!-- Shelf with sidewalls + lower shelf board + top board + back wall.
+         Front (-Y face) is open. Outer 0.60 (X) x 0.30 (Z) x 0.30 (Y).
+         Wall thickness 0.01. Lower shelf top surface at z=0.10; top board
+         top surface at z=0.30. Front face at y=0.30, back at y=0.60.
+
+         Top shelf holds 4 static books flanking a 0.06 m gap centered at
+         x=0. The slot accepts a single in-hand book inserted from above.
+
+         Geometry constants are mirrored in geometry.py — keep in sync. -->
+
+    <asset>
+        <texture name="tex_shelf" type="2d" builtin="flat" rgb1="0.78 0.66 0.50" rgb2="0.72 0.60 0.45" width="512" height="512"/>
+        <material name="mat_shelf" texture="tex_shelf" specular="0.1" shininess="0.1"/>
+        <!-- Distinct colors for the 4 static flanking books so the slot is
+             visually obvious in renders and viser overlays. -->
+        <material name="mat_static_book_a" rgba="0.20 0.40 0.70 1" specular="0.2" shininess="0.3"/>
+        <material name="mat_static_book_b" rgba="0.30 0.55 0.30 1" specular="0.2" shininess="0.3"/>
+        <material name="mat_static_book_c" rgba="0.70 0.55 0.20 1" specular="0.2" shininess="0.3"/>
+        <material name="mat_static_book_d" rgba="0.50 0.25 0.55 1" specular="0.2" shininess="0.3"/>
+    </asset>
+
+    <worldbody>
+        <body name="shelf" pos="0 0 0">
+            <!-- Left side wall: x = -0.30 outer face, full depth, full height -->
+            <geom name="left_wall" type="box" size="0.005 0.15 0.15"
+                  pos="-0.295 0.45 0.15" material="mat_shelf" mass="100"/>
+
+            <!-- Right side wall: x = +0.30 outer face -->
+            <geom name="right_wall" type="box" size="0.005 0.15 0.15"
+                  pos="0.295 0.45 0.15" material="mat_shelf" mass="100"/>
+
+            <!-- Back wall: y = 0.60 outer face, spans full width -->
+            <geom name="back_wall" type="box" size="0.30 0.005 0.15"
+                  pos="0 0.595 0.15" material="mat_shelf" mass="100"/>
+
+            <!-- Top board: z = 0.30 top surface, spans full width -->
+            <geom name="top_board" type="box" size="0.30 0.15 0.005"
+                  pos="0 0.45 0.295" material="mat_shelf" mass="100"/>
+
+            <!-- Lower shelf board: z = 0.10 top surface, fits between sidewalls -->
+            <geom name="lower_shelf" type="box" size="0.29 0.15 0.005"
+                  pos="0 0.45 0.095" material="mat_shelf" mass="100"/>
+
+            <!-- Four static books glued to the top board, flanking a slot
+                 of width 0.06 m centered at x=0. Each book matches the
+                 in-hand book dimensions (0.03 X x 0.12 Y x 0.15 Z). Book
+                 centers at z = 0.30 + 0.075 = 0.375, y = 0.45. The two
+                 inner books (left/right) bound the slot; the two outer
+                 books extend the row. Keep these positions in sync with
+                 ``SLOT_*`` and ``STATIC_BOOK_*`` constants in geometry.py. -->
+            <geom name="static_book_far_left" type="box" size="0.015 0.060 0.075"
+                  pos="-0.075 0.45 0.375" material="mat_static_book_a" mass="100"/>
+            <geom name="static_book_left" type="box" size="0.015 0.060 0.075"
+                  pos="-0.045 0.45 0.375" material="mat_static_book_b" mass="100"/>
+            <geom name="static_book_right" type="box" size="0.015 0.060 0.075"
+                  pos="0.045 0.45 0.375" material="mat_static_book_c" mass="100"/>
+            <geom name="static_book_far_right" type="box" size="0.015 0.060 0.075"
+                  pos="0.075 0.45 0.375" material="mat_static_book_d" mass="100"/>
+        </body>
+    </worldbody>
+</mujoco>

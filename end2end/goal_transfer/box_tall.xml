@@ -1,0 +1,21 @@
+<mujoco model="box_tall">
+  <!-- Goal variant B: open-top container with TALL walls (the DEPLOY goal). Wall
+       half-height 0.08 -> lip at local z=0.16 (world z≈0.31 on the 0.15 m table).
+       Mirrors sim/assets/box_high.xml. On the table at the same xy as the mug/
+       plate goal (0.6, -0.16) so the carry path matches. ONLY the wall height
+       changes vs the short box; the goal-transfer warp raises the release. -->
+  <worldbody>
+    <body name="box" pos="0.5 -0.1 0.15" euler="0 0 0">
+      <geom name="box_floor" type="box" size="0.07 0.07 0.005" pos="0 0 0.005"
+            rgba="0.55 0.4 0.25 1"/>
+      <geom name="box_wall_px" type="box" size="0.006 0.076 0.06" pos="0.07 0 0.065"
+            rgba="0.55 0.4 0.25 1"/>
+      <geom name="box_wall_nx" type="box" size="0.006 0.076 0.06" pos="-0.07 0 0.065"
+            rgba="0.55 0.4 0.25 1"/>
+      <geom name="box_wall_py" type="box" size="0.076 0.006 0.06" pos="0 0.07 0.065"
+            rgba="0.55 0.4 0.25 1"/>
+      <geom name="box_wall_ny" type="box" size="0.076 0.006 0.06" pos="0 -0.07 0.065"
+            rgba="0.55 0.4 0.25 1"/>
+    </body>
+  </worldbody>
+</mujoco>

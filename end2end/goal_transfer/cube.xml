@@ -1,0 +1,20 @@
+<mujoco model="cube">
+  <!-- Manipulated 5 cm cube (radian euler). Body name "mug" + free joint
+       "mug_jnt" so the unchanged pipeline (which keys on body "mug") grasps and
+       carries it. Geometry mirrors sim/assets/cube.xml. Start pose comes from
+       the scene keyframe's free-joint qpos, so the body pos here is inert. -->
+  <default>
+    <default class="cube_contact">
+      <geom condim="4" friction="1.0 0.02 0.0001"
+            solimp="0.95 0.99 0.001 0.5 2" solref="0.005 1"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <body name="mug" pos="0 0 0.0" childclass="cube_contact">
+      <joint name="mug_jnt" type="free"/>
+      <geom name="cube_geom" type="box" size="0.02 0.02 0.02" pos="0 0 0"
+            rgba="0.85 0.15 0.15 1" mass="0.05"/>
+    </body>
+  </worldbody>
+</mujoco>

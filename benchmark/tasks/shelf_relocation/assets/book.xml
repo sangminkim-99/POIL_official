@@ -1,0 +1,30 @@
+<mujoco model="book">
+  <asset>
+    <material name="mat_book_cover" rgba="0.55 0.15 0.15 1" specular="0.2" shininess="0.3"/>
+    <material name="mat_book_spine" rgba="0.85 0.75 0.45 1" specular="0.3" shininess="0.5"/>
+  </asset>
+  <option cone="elliptic" impratio="10"/>
+  <worldbody>
+    <!-- Body name kept as "mug" for compatibility with the BCSDM/PointPolicy
+         pipeline plumbing across this repo (CLAUDE.md convention: shelf
+         object body is always "mug"). Dimensions:
+           X (thickness):    0.03 m  -> half 0.015
+           Y (cover-to-cover): 0.12 m  -> half 0.060   (spine in +Y direction)
+           Z (height):       0.15 m  -> half 0.075
+    -->
+    <body name="mug" pos="0.0 0.0 0.075">
+      <joint name="mug_jnt" type="free"/>
+
+      <geom name="book_body" type="box" size="0.015 0.060 0.075"
+            pos="0 0 0" material="mat_book_cover" mass="0.30"
+            friction="2.0 0.1 0.01" solimp="0.99 0.99 0.001" solref="0.005 1" condim="6"/>
+
+      <!-- Thin spine strip on +Y face. Visual marker for orientation;
+           1 cm narrower in Z than the cover so the spine is visible as
+           a stripe rather than the whole +Y face. -->
+      <geom name="book_spine" type="box" size="0.015 0.002 0.065"
+            pos="0 0.062 0" material="mat_book_spine" mass="0.005"
+            friction="2.0 0.1 0.01" solimp="0.99 0.99 0.001" solref="0.005 1" condim="6"/>
+    </body>
+  </worldbody>
+</mujoco>

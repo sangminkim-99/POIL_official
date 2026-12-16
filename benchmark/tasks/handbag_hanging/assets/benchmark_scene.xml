@@ -1,0 +1,50 @@
+<mujoco model="benchmark_scene">
+    <!-- compiler angle MUST be radian: handbag.xml's strap euler angles are
+         in radians. -->
+    <compiler angle="radian"/>
+
+    <include file="wall_hook.xml"/>
+    <include file="handbag.xml"/>
+    <include file="benchmark_cameras.xml"/>
+
+    <statistic center="0 -0.05 0.30" extent="1.0"/>
+
+    <!-- timestep 0.002 + implicitfast: the springref-arch strap goes unstable
+         at 0.005 but is stable here. dt in run.py / demo_generator must match.
+         viscosity=1.0: modest air drag that bleeds the residual pendulum swing
+         of the hung bag after the grasp weld's dampratio=2 removes the main
+         self-excitation pump (see handbag.xml weld comment). -->
+    <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81"
+            viscosity="1.0"/>
+
+    <visual>
+        <headlight diffuse="0.6 0.6 0.6" ambient="0.4 0.4 0.4" specular="0 0 0"/>
+        <quality shadowsize="4096"/>
+        <global azimuth="150" elevation="-20"/>
+    </visual>
+
+    <!-- Applies to every geom (wall, hook, strap, bag) that doesn't override. -->
+    <default>
+        <geom solref="0.01 1" solimp="0.95 0.99 0.001" friction="0.8 0.01 0.001"/>
+    </default>
+
+    <asset>
+        <texture type="skybox" builtin="gradient"
+                 rgb1="0.3 0.5 0.7" rgb2="0 0 0"
+                 width="512" height="3072"/>
+        <texture type="2d" name="ground_tex" builtin="checker"
+                 rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+                 width="512" height="512"/>
+        <material name="ground_mat" texture="ground_tex" texrepeat="5 5"
+                  specular="0.1" shininess="0.1"/>
+    </asset>
+
+    <worldbody>
+        <light pos="0.3 -0.4 0.8" dir="-0.3 0.4 -0.8" directional="true"
+               diffuse="0.8 0.8 0.8" specular="0.3 0.3 0.3"/>
+        <!-- Floor well below the action so a dangling/hung bag stays clear;
+             a dropped (failed) bag falls to it. -->
+        <geom name="floor" type="plane" size="2 2 0.1"
+              material="ground_mat" pos="0 0 0"/>
+    </worldbody>
+</mujoco>

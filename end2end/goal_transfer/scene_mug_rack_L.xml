@@ -1,0 +1,77 @@
+<mujoco model="goal_transfer_mug_rack_L">
+    <include file="panda.xml"/>
+    <include file="mug.xml"/>
+    <include file="mug_rack_L.xml"/>
+
+    <compiler angle="radian"/>
+    <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10"/>
+    <statistic center="0.45 0 0.3" extent="0.9"/>
+
+    <!-- Global contact tuning (mirrors grasp_invariance/scene.xml). Stiff contacts +
+         torsional friction (condim 6) keep the grasp solid through the carry so
+         the mug does not slip out of the fingertip pads. The rack rod inherits
+         this too (no class), giving the handle-on-rod hang enough friction to
+         settle. The panda's own contacts live on its `collision` class in
+         panda.xml. -->
+    <default>
+        <geom condim="6" friction="1.0 0.01 0.0001"
+              solimp="0.95 0.99 0.001 0.5 2" solref="0.005 1"/>
+    </default>
+
+    <visual>
+        <rgba haze="0.15 0.25 0.35 1"/>
+        <global azimuth="120" elevation="-20" offwidth="1280" offheight="720"/>
+    </visual>
+
+    <asset>
+        <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+        <texture type="2d" name="ground_tex" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" width="512" height="512"/>
+        <material name="ground_mat" texture="ground_tex" texrepeat="5 5" specular="0.1" shininess="0.1"/>
+    </asset>
+
+    <worldbody>
+        <light pos="0.45 0 2" dir="0 0 -1" directional="true" diffuse="0.8 0.8 0.8" specular="0.3 0.3 0.3"/>
+        <light pos="1 1 2" dir="-1 -1 -1" diffuse="0.5 0.5 0.5" specular="0.3 0.3 0.3"/>
+
+        <geom name="floor" type="plane" size="0 0 0.05" material="ground_mat" pos="0 0 0"/>
+
+        <!-- Low, wide work surface (mirrors grasp_invariance/scene.xml). The Panda
+             base stays bolted to the floor (z=0), but grasping objects at the
+             floor forces near-singular folded-in configs. This 0.15 m table lifts
+             the whole workspace (mug + rack) into the dexterous zone (~0.2-0.4 m
+             above the base). Spans the mug (0.45, 0.18) and rack (0.6, -0.16),
+             clears the base footprint, and inherits the top-level condim-6
+             high-friction default so the mug rests and grasps solidly. Top
+             surface at z=0.15. -->
+        <geom name="table" type="box" size="0.3 0.4 0.075" pos="0.5 0 0.075"
+              rgba="0.55 0.45 0.35 1"/>
+
+        <!-- Two opposite side cameras near mug height (z=0.6), looking almost
+             horizontally at the workspace center. A near-eye-level side view sees
+             the handle beside the top-down gripper instead of behind it, so the
+             gripper is far less likely to occlude the handle in both views at
+             once. euler is RADIAN, MuJoCo intrinsic XYZ. -->
+        <camera name="cam_left"  pos="0.45 -0.5 0.6" euler="0.9 0 0"/>
+        <camera name="cam_right" pos="0.45 0.5 0.6"  euler="-0.9 0 -3.1416"/>
+        <!-- 3rd pipeline view: across the workspace from the panda (+x, base at
+             origin), looking back toward -x and down at the workspace. Wide
+             baseline vs the ±y side cams -> triangular MVTracker coverage. -->
+        <camera name="cam_front" pos="1.15 0 0.55" xyaxes="0 1 0  -0.524 0 0.852"/>
+    </worldbody>
+
+    <!-- qpos order = include order: panda(9) + mug freejoint(7) = 16.
+         The mug_rack is a static body (no joint), so it adds no qpos.
+
+         Mug start pose is the LAST 7 of qpos (x y z  qw qx qy qz): upright on the
+         0.15 m table top at front-right. Goal transfer keeps the SAME (upright)
+         grasp for both the straight-rod demo and the L-hook deploy — only the
+         goal geometry changes — so unlike grasp_invariance the mug is not laid
+         down here. Identical to scene_mug_rack_straight.xml except the rack
+         include (straight rod -> L-hook rod). -->
+    <keyframe>
+        <key name="home"
+             qpos="0 -0.785 0 -2.356 0 1.57 0.785 0.04 0.04
+                   0.45 0.18 0.15 0 0 0 1"
+             ctrl="0 -0.785 0 -2.356 0 1.57 0.785 255"/>
+    </keyframe>
+</mujoco>

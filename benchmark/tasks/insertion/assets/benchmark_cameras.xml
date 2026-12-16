@@ -1,0 +1,14 @@
+<mujoco>
+    <worldbody>
+        <!-- Front/right/left cameras at 90° apart on a ring around the
+             action area (mug start near (0, 0.27, ~0.05)). Each cam
+             sits at radius 0.45 m from the aim point, height 0.40 m,
+             aimed at (0, 0.27, 0.05). -->
+        <!-- cam_1: front view (looking from -Y toward +Y) -->
+        <camera name="cam_1" pos="0.0000 -0.1800 0.4000" xyaxes="1.0000 0.0000 0.0000 0.0000 0.6139 0.7894"/>
+        <!-- cam_2: right view (looking from +X toward -X) -->
+        <camera name="cam_2" pos="0.4500 0.2700 0.4000" xyaxes="0.0000 1.0000 0.0000 -0.6139 0.0000 0.7894"/>
+        <!-- cam_3: left view (looking from -X toward +X) -->
+        <camera name="cam_3" pos="-0.4500 0.2700 0.4000" xyaxes="0.0000 -1.0000 0.0000 0.6139 0.0000 0.7894"/>
+    </worldbody>
+</mujoco>

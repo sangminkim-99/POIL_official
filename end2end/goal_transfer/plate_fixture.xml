@@ -1,0 +1,27 @@
+<mujoco model="plate_fixture">
+  <!-- Static stand that holds the plate on its edge (side face graspable) so
+       the panda can lift it off and slide it into the dish-rack slot. Geometry
+       mirrors sim/assets/plate_fixture.xml; here the world pos is baked into the
+       body (no scene_builder). Radian euler.
+
+         base       : 80x140x10 mm tray.
+         rails L/R  : 1.5 mm walls, 20 mm tall, 12 mm gap (snug to the ~8 mm
+                      plate so it stays vertical but lifts cleanly).
+         end stops  : two risers at +/-Y so the plate cannot slide out axially. -->
+  <worldbody>
+    <body name="plate_fixture" pos="0.45 0.18 0.15" euler="0 0 1.5708">
+      <geom name="fixture_base" type="box" size="0.04 0.07 0.005" pos="0 0 0.005"
+            rgba="0.45 0.30 0.18 1"/>
+
+      <geom name="fixture_rail_left"  type="box" size="0.0015 0.06 0.010"
+            pos="-0.0075 0 0.015" rgba="0.45 0.30 0.18 1"/>
+      <geom name="fixture_rail_right" type="box" size="0.0015 0.06 0.010"
+            pos=" 0.0075 0 0.015" rgba="0.45 0.30 0.18 1"/>
+
+      <geom name="fixture_endstop_py" type="box" size="0.012 0.003 0.010"
+            pos="0  0.063 0.015" rgba="0.45 0.30 0.18 1"/>
+      <geom name="fixture_endstop_ny" type="box" size="0.012 0.003 0.010"
+            pos="0 -0.063 0.015" rgba="0.45 0.30 0.18 1"/>
+    </body>
+  </worldbody>
+</mujoco>

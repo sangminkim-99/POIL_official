@@ -1,0 +1,8 @@
+controller:
+  kp: 2000
+  nullspace_gain: 1.0
+  grip_force: 20
+  gripper_friction: [3.0, 0.5, 0.1]
+  tcp_offset: 0.1524
+  hold_after_converge: true
+  grip_close_seconds: 0.6

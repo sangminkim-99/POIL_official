@@ -1,0 +1,21 @@
+<mujoco model="plate_rack_tilted">
+  <!-- Goal variant B: dish rack with a TILTED slot (the DEPLOY goal). Same base +
+       slot rails as the vertical rack, but the slot sub-body is rotated 30 deg
+       (0.5236 rad) about y, so the plate must tip 30 deg to slide in. On the
+       0.15 m table at the same xy as the vertical rack (0.6, -0.16) — ONLY the
+       slot tilt changes between demo and deploy. Geometry mirrors
+       sim/assets/plate_rack_tilted.xml. The goal-transfer warp adapts the
+       vertical-slot demo onto this tilted slot. -->
+  <worldbody>
+    <body name="plate_rack" pos="0.4 -0.2 0.15" euler="0 0 1.1">
+      <geom name="rack_base" type="box" size="0.05 0.08 0.005" pos="0 0 0.005"
+            rgba="0.4 0.25 0.15 1"/>
+      <body name="slot" pos="0 0 0.01" euler="0 0.5236 0">
+        <geom name="rail_left" type="box" size="0.004 0.06 0.03" pos="-0.012 0 0.03"
+              rgba="0.4 0.25 0.15 1"/>
+        <geom name="rail_right" type="box" size="0.004 0.06 0.03" pos="0.012 0 0.03"
+              rgba="0.4 0.25 0.15 1"/>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>
